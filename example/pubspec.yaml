@@ -13,6 +13,9 @@ dependencies:
     path: ../
   cupertino_icons: ^2.0.0
   material_ui: ^1.13.0
+  xue_hua_file_operations: ^1.7.1
+  xue_hua_adaptive_sliding_layout: ^3.6.3
+  signal_wire: ^1.1.0
 
 dev_dependencies:
   integration_test:

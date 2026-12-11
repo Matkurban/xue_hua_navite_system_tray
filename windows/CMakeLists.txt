@@ -20,6 +20,17 @@ set(PLUGIN_NAME "xue_hua_navite_system_tray_plugin")
 list(APPEND PLUGIN_SOURCES
   "xue_hua_navite_system_tray_plugin.cpp"
   "xue_hua_navite_system_tray_plugin.h"
+  "models/win_menu_item_record.h"
+  "utils/win_encoding_utils.h"
+  "utils/win_encoding_utils.cpp"
+  "icon/win_tray_icon_loader.h"
+  "icon/win_tray_icon_loader.cpp"
+  "menu/win_tray_menu_manager.h"
+  "menu/win_tray_menu_manager.cpp"
+  "window/win_main_window_controller.h"
+  "window/win_main_window_controller.cpp"
+  "tray/win_tray_icon_controller.h"
+  "tray/win_tray_icon_controller.cpp"
 )
 
 # Define the plugin library target. Its name must not be changed (see comment

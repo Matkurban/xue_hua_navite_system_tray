@@ -14,6 +14,20 @@ set(PLUGIN_NAME "xue_hua_navite_system_tray_plugin")
 # Any new source files that you add to the plugin should be added here.
 list(APPEND PLUGIN_SOURCES
   "xue_hua_navite_system_tray_plugin.cc"
+  "xue_hua_navite_system_tray_plugin_private.h"
+  "models/app_indicator_category.h"
+  "models/app_indicator_status.h"
+  "models/linux_menu_item_entry.h"
+  "backend/app_indicator_symbols.h"
+  "backend/app_indicator_symbols.cc"
+  "state/linux_tray_state.h"
+  "state/linux_tray_state.cc"
+  "icon/linux_tray_icon_loader.h"
+  "icon/linux_tray_icon_loader.cc"
+  "menu/linux_tray_menu_manager.h"
+  "menu/linux_tray_menu_manager.cc"
+  "window/linux_main_window_controller.h"
+  "window/linux_main_window_controller.cc"
 )
 
 # Define the plugin library target. Its name must not be changed (see comment
