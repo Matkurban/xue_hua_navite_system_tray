@@ -39,18 +39,18 @@ void main() {
     const MethodChannel channel = MethodChannel('xue_hua_navite_system_tray');
     await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
-      channel.name,
-      const StandardMethodCodec().encodeMethodCall(
-        MethodCall('onTrayEvent', <String, dynamic>{
-          'type': 'menuItemClick',
-          'mouseButton': 'left',
-          'menuItemId': menuItemId,
-          'timestamp': 0,
-          'checked': ?checked,
-        }),
-      ),
-      (_) {},
-    );
+          channel.name,
+          const StandardMethodCodec().encodeMethodCall(
+            MethodCall('onTrayEvent', <String, dynamic>{
+              'type': 'menuItemClick',
+              'mouseButton': 'left',
+              'menuItemId': menuItemId,
+              'timestamp': 0,
+              'checked': ?checked,
+            }),
+          ),
+          (_) {},
+        );
   }
 
   testWidgets('full tray API: icons, menu, visibility, callbacks, destroy', (
@@ -165,7 +165,11 @@ void main() {
     await tray.setVisible(false);
     await tray.setVisible(true);
 
-    await tray.updateMenuItem('do_action', label: 'Do Action (upd)', enabled: true);
+    await tray.updateMenuItem(
+      'do_action',
+      label: 'Do Action (upd)',
+      enabled: true,
+    );
     await tray.setContextMenu(<TrayMenuItem>[
       TrayMenuItem.action(
         id: 'do_action',
@@ -230,7 +234,9 @@ void main() {
     await simulateMenuClick('hide_window');
     await tester.pump(const Duration(milliseconds: 400));
     // Native hide is async on macOS; wait for visibility to settle.
-    final DateTime hideDeadline = DateTime.now().add(const Duration(seconds: 5));
+    final DateTime hideDeadline = DateTime.now().add(
+      const Duration(seconds: 5),
+    );
     while (await tray.isMainWindowVisible()) {
       if (DateTime.now().isAfter(hideDeadline)) {
         fail('hideMainWindow did not hide within timeout');
@@ -240,7 +246,9 @@ void main() {
     expect(await tray.isMainWindowVisible(), isFalse);
     await simulateMenuClick('show_window');
     await tester.pump(const Duration(milliseconds: 400));
-    final DateTime showDeadline = DateTime.now().add(const Duration(seconds: 5));
+    final DateTime showDeadline = DateTime.now().add(
+      const Duration(seconds: 5),
+    );
     while (!(await tray.isMainWindowVisible())) {
       if (DateTime.now().isAfter(showDeadline)) {
         fail('showMainWindow did not show within timeout');
@@ -251,10 +259,10 @@ void main() {
 
     // Programmatic popup after window cycle. autoDismissMs prevents macOS
     // NSMenu tracking from wedging the platform main queue.
-    await const MethodChannel('xue_hua_navite_system_tray')
-        .invokeMethod<void>('popUpContextMenu', <String, Object?>{
-      'autoDismissMs': 400,
-    });
+    await const MethodChannel('xue_hua_navite_system_tray').invokeMethod<void>(
+      'popUpContextMenu',
+      <String, Object?>{'autoDismissMs': 400},
+    );
     await tester.pump(const Duration(milliseconds: 500));
     try {
       await const MethodChannel('xue_hua_navite_system_tray')

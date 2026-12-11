@@ -69,17 +69,17 @@ void main() {
     const MethodChannel channel = MethodChannel('xue_hua_navite_system_tray');
     await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
-      channel.name,
-      const StandardMethodCodec().encodeMethodCall(
-        const MethodCall('onTrayEvent', <String, dynamic>{
-          'type': 'menuItemClick',
-          'mouseButton': 'left',
-          'menuItemId': 'hide_window',
-          'timestamp': 0,
-        }),
-      ),
-      (_) {},
-    );
+          channel.name,
+          const StandardMethodCodec().encodeMethodCall(
+            const MethodCall('onTrayEvent', <String, dynamic>{
+              'type': 'menuItemClick',
+              'mouseButton': 'left',
+              'menuItemId': 'hide_window',
+              'timestamp': 0,
+            }),
+          ),
+          (_) {},
+        );
     await hideFromMenu.future.timeout(const Duration(seconds: 5));
     await tester.pump(const Duration(milliseconds: 300));
     expect(await tray.isMainWindowVisible(), isFalse);

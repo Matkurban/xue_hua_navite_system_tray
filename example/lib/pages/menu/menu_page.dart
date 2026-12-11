@@ -142,9 +142,8 @@ class MenuPage extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     '性能模式单选组（perf_mode）：',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 8),
                   SegmentedButton<String>(
@@ -179,9 +178,8 @@ class MenuPage extends StatelessWidget {
                       ),
                       OutlinedButton.icon(
                         onPressed: () {
-                          AdaptiveRouter.of(
-                            context,
-                          ).pushNamed('/menu/structure');
+                          AdaptiveRouter.of(context)
+                              .pushNamed('/menu/structure');
                         },
                         icon: const Icon(Icons.account_tree_outlined),
                         label: const Text('查看当前菜单结构'),

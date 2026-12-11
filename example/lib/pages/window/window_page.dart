@@ -77,7 +77,9 @@ class WindowPage extends WireView<WindowPageController> {
                   const SizedBox(height: 12),
                   InfoChip(
                     label: '当前主窗口状态：${visible ? "可见" : "已隐藏"}',
-                    icon: visible ? Icons.check_circle_outline : Icons.hide_source,
+                    icon: visible
+                        ? Icons.check_circle_outline
+                        : Icons.hide_source,
                     active: visible,
                   ),
                   if (Platform.isMacOS) ...<Widget>[
@@ -134,37 +136,41 @@ class WindowPage extends WireView<WindowPageController> {
                   Row(
                     children: <Widget>[
                       Expanded(
-                        child: DropdownButtonFormField<TrayNotificationIconType>(
-                          initialValue: iconType,
-                          decoration: const InputDecoration(
-                            labelText: '通知图标级别（Windows 生效）',
-                            border: OutlineInputBorder(),
-                            isDense: true,
-                          ),
-                          items: const <DropdownMenuItem<TrayNotificationIconType>>[
-                            DropdownMenuItem(
-                              value: TrayNotificationIconType.info,
-                              child: Text('info — 信息提示'),
+                        child:
+                            DropdownButtonFormField<TrayNotificationIconType>(
+                              initialValue: iconType,
+                              decoration: const InputDecoration(
+                                labelText: '通知图标级别（Windows 生效）',
+                                border: OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                              items:
+                                  const <
+                                    DropdownMenuItem<TrayNotificationIconType>
+                                  >[
+                                    DropdownMenuItem(
+                                      value: TrayNotificationIconType.info,
+                                      child: Text('info — 信息提示'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: TrayNotificationIconType.warning,
+                                      child: Text('warning — 警告'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: TrayNotificationIconType.error,
+                                      child: Text('error — 错误'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: TrayNotificationIconType.none,
+                                      child: Text('none — 无图标'),
+                                    ),
+                                  ],
+                              onChanged: (TrayNotificationIconType? next) {
+                                if (next != null) {
+                                  service.notifIconType.value = next;
+                                }
+                              },
                             ),
-                            DropdownMenuItem(
-                              value: TrayNotificationIconType.warning,
-                              child: Text('warning — 警告'),
-                            ),
-                            DropdownMenuItem(
-                              value: TrayNotificationIconType.error,
-                              child: Text('error — 错误'),
-                            ),
-                            DropdownMenuItem(
-                              value: TrayNotificationIconType.none,
-                              child: Text('none — 无图标'),
-                            ),
-                          ],
-                          onChanged: (TrayNotificationIconType? next) {
-                            if (next != null) {
-                              service.notifIconType.value = next;
-                            }
-                          },
-                        ),
                       ),
                       const SizedBox(width: 12),
                       FilterChip(

@@ -27,7 +27,10 @@ void main() {
     expect(capabilities.backendName.isNotEmpty, isTrue);
     // Platform backend identity.
     if (Platform.isWindows) {
-      expect(capabilities.backendName.toLowerCase(), contains('shell_notifyicon'));
+      expect(
+        capabilities.backendName.toLowerCase(),
+        contains('shell_notifyicon'),
+      );
       expect(capabilities.supportsInlineTitle, isFalse);
     }
     if (Platform.isLinux) {

@@ -150,9 +150,8 @@ class EventsPage extends StatelessWidget {
                         color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.outlineVariant.withValues(alpha: 0.7),
+                          color: Theme.of(context).colorScheme.outlineVariant
+                              .withValues(alpha: 0.7),
                         ),
                       ),
                       child: ListView.separated(

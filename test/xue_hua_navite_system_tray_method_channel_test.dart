@@ -59,71 +59,75 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
-  test('initSystemTray serializes config and dispatches menu callbacks', () async {
-    bool actionTapped = false;
-    bool? checkboxValue;
+  test(
+    'initSystemTray serializes config and dispatches menu callbacks',
+    () async {
+      bool actionTapped = false;
+      bool? checkboxValue;
 
-    final bool ok = await platform.initSystemTray(
-      TrayConfig(
-        icon: const TrayIconSource.asset('assets/tray.png', isTemplate: true),
-        title: 'Status',
-        toolTip: 'Hover tip',
-        menuItems: <TrayMenuItem>[
-          TrayMenuItem.action(
-            id: 'sync_now',
-            label: 'Sync Now',
-            onTap: () {
-              actionTapped = true;
-            },
-          ),
-          TrayMenuItem.checkbox(
-            id: 'auto_launch',
-            label: 'Launch at Login',
-            checked: false,
-            onChanged: (bool val) {
-              checkboxValue = val;
-            },
-          ),
-        ],
-      ),
-    );
+      final bool ok = await platform.initSystemTray(
+        TrayConfig(
+          icon: const TrayIconSource.asset('assets/tray.png', isTemplate: true),
+          title: 'Status',
+          toolTip: 'Hover tip',
+          menuItems: <TrayMenuItem>[
+            TrayMenuItem.action(
+              id: 'sync_now',
+              label: 'Sync Now',
+              onTap: () {
+                actionTapped = true;
+              },
+            ),
+            TrayMenuItem.checkbox(
+              id: 'auto_launch',
+              label: 'Launch at Login',
+              checked: false,
+              onChanged: (bool val) {
+                checkboxValue = val;
+              },
+            ),
+          ],
+        ),
+      );
 
-    expect(ok, isTrue);
-    expect(log.single.method, 'initSystemTray');
+      expect(ok, isTrue);
+      expect(log.single.method, 'initSystemTray');
 
-    // Simulate native menuItemClick callbacks from the host platform.
-    final ByteData actionMessage = const StandardMethodCodec()
-        .encodeMethodCall(
-          const MethodCall('onTrayEvent', <String, dynamic>{
-            'type': 'menuItemClick',
-            'mouseButton': 'left',
-            'menuItemId': 'sync_now',
-          }),
-        );
-    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .handlePlatformMessage(
-          'xue_hua_navite_system_tray',
-          actionMessage,
-          (_) {},
-        );
-    expect(actionTapped, isTrue);
+      // Simulate native menuItemClick callbacks from the host platform.
+      final ByteData actionMessage = const StandardMethodCodec()
+          .encodeMethodCall(
+            const MethodCall('onTrayEvent', <String, dynamic>{
+              'type': 'menuItemClick',
+              'mouseButton': 'left',
+              'menuItemId': 'sync_now',
+            }),
+          );
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+            'xue_hua_navite_system_tray',
+            actionMessage,
+            (_) {},
+          );
+      expect(actionTapped, isTrue);
 
-    final ByteData checkMessage = const StandardMethodCodec().encodeMethodCall(
-      const MethodCall('onTrayEvent', <String, dynamic>{
-        'type': 'menuItemClick',
-        'mouseButton': 'left',
-        'menuItemId': 'auto_launch',
-        'checked': true,
-      }),
-    );
-    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .handlePlatformMessage(
-          'xue_hua_navite_system_tray',
-          checkMessage,
-          (_) {},
-        );
-    expect(checkboxValue, isTrue);
-  });
+      final ByteData checkMessage = const StandardMethodCodec()
+          .encodeMethodCall(
+            const MethodCall('onTrayEvent', <String, dynamic>{
+              'type': 'menuItemClick',
+              'mouseButton': 'left',
+              'menuItemId': 'auto_launch',
+              'checked': true,
+            }),
+          );
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+            'xue_hua_navite_system_tray',
+            checkMessage,
+            (_) {},
+          );
+      expect(checkboxValue, isTrue);
+    },
+  );
 
   test('getBounds and getCapabilities parse native maps accurately', () async {
     final TrayBounds? bounds = await platform.getBounds();

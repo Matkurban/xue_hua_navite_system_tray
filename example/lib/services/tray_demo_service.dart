@@ -605,11 +605,7 @@ class TrayDemoService extends WireService {
 
       menuCustomIconFile.value = file;
       final TrayIconSource source = file.bytes != null
-          ? TrayIconSource.bytes(
-              file.bytes!,
-              isTemplate: false,
-              iconSize: 16.0,
-            )
+          ? TrayIconSource.bytes(file.bytes!, isTemplate: false, iconSize: 16.0)
           : TrayIconSource.file(file.path!, isTemplate: false, iconSize: 16.0);
 
       await _tray.updateMenuItem('asset_star_favorite', icon: source);

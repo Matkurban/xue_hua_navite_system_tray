@@ -38,7 +38,9 @@ void main() {
       );
       expect(initialized, isTrue);
 
-      final ByteData asset = await rootBundle.load('assets/icons/tray_logo.png');
+      final ByteData asset = await rootBundle.load(
+        'assets/icons/tray_logo.png',
+      );
       final String filePath =
           '${Directory.systemTemp.path}/xh_tray_gap_${DateTime.now().millisecondsSinceEpoch}.png';
       await File(filePath).writeAsBytes(asset.buffer.asUint8List());
@@ -79,8 +81,8 @@ void main() {
         try {
           await const MethodChannel('xue_hua_navite_system_tray')
               .invokeMethod<void>('popUpContextMenu', <String, Object?>{
-            'autoDismissMs': 400,
-          });
+                'autoDismissMs': 400,
+              });
         } on MissingPluginException {
           await tray.popUpContextMenu();
         }
