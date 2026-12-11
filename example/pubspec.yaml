@@ -1,10 +1,10 @@
 name: xue_hua_navite_system_tray_example
 description: "Demonstrates how to use the xue_hua_navite_system_tray plugin."
-publish_to: 'none'
+publish_to: "none"
 
 environment:
   sdk: ^3.13.0
-  flutter: '>=3.47.0'
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -12,7 +12,7 @@ dependencies:
   xue_hua_navite_system_tray:
     path: ../
   cupertino_icons: ^2.0.0
-  material_ui: ^1.8.0
+  material_ui: ^1.13.0
 
 dev_dependencies:
   integration_test:
@@ -21,7 +21,6 @@ dev_dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
-  test: any
   flutter_lints: ^6.0.0
 
 flutter:
